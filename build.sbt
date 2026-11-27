@@ -3,12 +3,14 @@ import play.PlayJava
 lazy val scala2 = "2.11.1"
 
 lazy val root = (project in file("."))
-    .enablePlugins(PlayJava)
+    .enablePlugins(PlayJava, QueryDSLPlugin)
     .settings(
         name := "play-boilerplate",
         organization := "com.pedrozc90.play",
         version := "1.0.0",
         scalaVersion := scala2,
+        queryDSLPackage := "domain",
+        queryDSLVersion := "4.1.4",
         javacOptions ++= Seq("-parameters", "-s", (sourceManaged in Compile).value.getAbsolutePath),
         sourceGenerators in Compile += Def.task {
             IO.createDirectory((sourceManaged in Compile).value)
@@ -57,9 +59,7 @@ lazy val root = (project in file("."))
             "org.mapstruct" % "mapstruct-processor" % "1.5.5.Final" % "provided",
             "org.projectlombok" % "lombok-mapstruct-binding" % "0.2.0" % "provided",
 
-            // QueryDSL
-            "com.querydsl" % "querydsl-jpa" % "4.1.4",
-            "com.querydsl" % "querydsl-apt" % "4.1.4" % "provided" classifier "jpa",
+            // QueryDSL (querydsl-jpa and querydsl-apt come from QueryDSLPlugin)
             "javax.inject" % "javax.inject" % "1",
 
             // Testing
